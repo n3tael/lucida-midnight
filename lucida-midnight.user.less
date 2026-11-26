@@ -1,28 +1,29 @@
 /* ==UserStyle==
-@name		Lucida.to Midnight
-@namespace	github.com/n3tael/lucida-midnight
+@name			Lucida.to Midnight
+@namespace		github.com/n3tael/lucida-midnight
 @description	Dark midnight theme for Lucida.
-@author		n3tael <netael@pm.me> (https://github.com/n3tael)
+@author			n3tael <netael@pm.me> (https://github.com/n3tael)
 @homepageURL	https://github.com/n3tael/lucida-midnight
-@supportURL	https://github.com/n3tael/lucida-midnight/issues
-@license	apache-2.0
-@version	1.1.1
+@supportURL		https://github.com/n3tael/lucida-midnight/issues
+@license		apache-2.0
+@version		1.2.0
 @preprocessor	less
 ==/UserStyle== */
 
 @-moz-document domain("lucida.to"), domain("lucida.su") {
+	@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+	
 	@bg: #121214;
 	@alt: #19191c;
 	@fg: #E6E6FF;
 	@main: #c3b6f8;
-	@font: 'Noto Sans', sans-serif;
+	@font: 'Inter', sans-serif;
 	
 	body {
 		background-color: @bg;
 		background-image: none;
 		color: @fg;
 		font-family: @font;
-		font-size: 12pt;
 	}
 
 	a, a.normal {
@@ -39,13 +40,11 @@
 	}
 
 	.main {
-		border-radius: 6px;
+		border-radius: 8px;
 		background: @alt;
-		margin-bottom: 12px;
 		
 		.navbar {
 			background-color: @alt;
-			border-radius: 0;
 			padding: 0;
 			
 			a {
@@ -127,21 +126,58 @@
 					}
 				}
 
-				.dl-track, .dl-album {
-					background-color: @alt;
-					padding: 8px;
-					border-radius: 6px;
+				.dl-track, .dl-album, .dl-artist {
+					background-color: lighten(@bg, 5%);
+					padding: 0;
+					border: none;
 					
-					img:not(.cover-right):not([src = "/loading.gif"]):not([src = "/icons/download_black.svg"]) {
-						filter: invert(1);
+					.meta {
+						background-color: @alt;
+						padding: 16px;
+						border: none;
+						border-radius: 8px;
+						
+						a {
+							color: @main;
+							
+							&:hover {
+								color: darken(@main, 10%);
+							}
+						}
+						
+						.ico-button {
+							filter: invert(1);
+						}
+						
+						.cover-right {
+							margin: -8px;
+							border-radius: 8px;
+						}
+					}
+					
+					.option {
+						display: flex;
+						gap: 4px;
+						margin-block: 8px;
+						
+						label {
+							display: inline-flex;
+							align-items: center;
+							gap: 4px;
+
+							img {
+								filter: invert(1);
+							}
+							
+							&[for=max-compatiblity] {
+								font-size: 12pt;
+							}
+						}
 					}
 
 					.download-button {
 						background-color: @main;
 						color: @bg;
-						img {
-							margin-right: 3px
-						}
 					}
 
 					.error {
