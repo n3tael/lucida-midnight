@@ -6,7 +6,7 @@
 @homepageURL	https://github.com/n3tael/lucida-midnight
 @supportURL		https://github.com/n3tael/lucida-midnight/issues
 @license		apache-2.0
-@version		1.2.0
+@version		1.2.1
 @preprocessor	less
 ==/UserStyle== */
 
@@ -123,6 +123,25 @@
 					
 					#download, #country, #service, #go {
 						background: @main
+					}
+				}
+				
+				.search-result {
+					background-color: lighten(@bg, 10%);
+					border-radius: 8px;
+					
+					.metadata {				
+						a {
+							color: @main;
+							
+							&:hover {
+								color: darken(@main, 10%);
+							}
+						}
+						
+						h2 {
+							color: @fg;
+						}
 					}
 				}
 
